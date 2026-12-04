@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Виртуальная экскурсия по Ташкентскому политехническому музею — проект 9 класса.">
+<title>Виртуальная экскурсия | Политехнический музей</title>
+<style>
+:root{--bg:#07111f;--panel:#101f33;--panel2:#142943;--text:#eef6ff;--muted:#a9bdd3;--blue:#48a8ff;--cyan:#53e0df;--line:rgba(255,255,255,.12);--gold:#ffd36b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 85% 0%,#12365a 0,transparent 30%),linear-gradient(180deg,#07111f,#091827 55%,#07111f);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(5,14,25,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;letter-spacing:.5px}.brand span{color:var(--cyan)}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{font-size:13px;color:var(--muted)}nav a:hover{color:white}
+.hero{padding:80px 0 62px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:bold}.hero h1{font-size:clamp(36px,6vw,68px);line-height:1.05;margin:14px 0}.hero p{color:var(--muted);max-width:620px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border:0;border-radius:12px;padding:12px 18px;font-weight:bold;cursor:pointer;background:linear-gradient(90deg,var(--blue),var(--cyan));color:#061322}.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}
+.hero-art{min-height:310px;border:1px solid var(--line);border-radius:28px;background:linear-gradient(145deg,#173b60,#0c1a2c 65%);display:grid;place-items:center;position:relative;overflow:hidden}.orbit{width:230px;height:230px;border:1px solid rgba(83,224,223,.5);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 65px rgba(72,168,255,.18)}.car{font-size:105px;filter:drop-shadow(0 14px 12px #0008)}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:300px;height:300px}.orbit:after{width:360px;height:360px}.float{position:absolute;background:#0b1b2c;border:1px solid var(--line);padding:9px 13px;border-radius:12px;font-size:12px;color:var(--muted)}.f1{top:22px;left:20px}.f2{right:18px;bottom:24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px auto 55px}.stat,.card{background:linear-gradient(145deg,rgba(20,41,67,.9),rgba(12,27,45,.9));border:1px solid var(--line);border-radius:18px;padding:20px}.stat strong{display:block;font-size:27px;color:var(--cyan)}.stat small{color:var(--muted)}
+section{padding:42px 0;scroll-margin-top:82px}.section-head{margin-bottom:22px}.section-head .eyebrow{font-size:11px}.section-head h2{font-size:clamp(25px,4vw,38px);margin:5px 0}.section-head p{color:var(--muted);margin:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card h3{margin:4px 0 8px}.card p,.card li{color:var(--muted)}.icon{font-size:28px}.tag{display:inline-block;font-size:11px;color:var(--cyan);border:1px solid rgba(83,224,223,.35);padding:4px 9px;border-radius:30px;margin-bottom:8px}
+.speech{display:grid;grid-template-columns:190px 1fr;gap:20px;align-items:start}.person{background:#0d2035;border:1px solid var(--line);border-radius:18px;padding:18px;position:sticky;top:90px}.person .num{font-size:34px;color:var(--cyan);font-weight:900}.person p{color:var(--muted);font-size:13px}.speech-text{background:#10233a;border:1px solid var(--line);border-radius:18px;padding:24px}.speech-text p{margin-top:0}.copy{font-size:12px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:#0a192a;color:var(--text);cursor:pointer}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:12px}.qa details{background:#10233a;border:1px solid var(--line);padding:15px 17px;border-radius:13px}.qa summary{cursor:pointer;font-weight:bold}.qa details p{color:var(--muted);margin-bottom:0}
+.brochure{background:linear-gradient(135deg,#102b47,#0c1b2d);border:1px solid rgba(83,224,223,.3);border-radius:22px;padding:28px}.brochure h3{font-size:26px;color:var(--cyan);margin:0}.brochure .slogan{font-size:18px;color:var(--gold);font-weight:bold}.brochure ul{columns:2;color:var(--muted)}
+.note{border-left:3px solid var(--gold);padding:12px 16px;background:rgba(255,211,107,.07);color:#e9dcb8;border-radius:0 10px 10px 0;font-size:13px}
+footer{padding:30px 0 45px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:50px}.hero-art{min-height:250px}.stats,.grid3{grid-template-columns:1fr}.speech{grid-template-columns:1fr}.person{position:static}.qa{grid-template-columns:1fr}nav{gap:10px}.nav{align-items:flex-start;padding:12px 0;flex-direction:column}.brochure ul{columns:1}}
+@media print{header,.actions,.copy,.no-print,footer{display:none!important}body{background:white;color:#111}.card,.speech-text,.person,.brochure,.qa details{background:white;color:#111;border:1px solid #bbb;break-inside:avoid}.card p,.card li,.speech-text p,.person p,.qa details p{color:#333}.hero{padding:20px 0}.hero-art{display:none}section{padding:18px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+ <a class="brand" href="#top">TECH<span>TOUR</span> UZ</a>
+ <nav aria-label="Основная навигация">
+  <a href="#about">О музее</a><a href="#exhibits">Экспонаты</a><a href="#team">Команда</a><a href="#questions">Вопросы</a><a href="#brochure">Буклет</a>
+ </nav>
+</div></header>
+<main id="top">
+<div class="wrap">
+ <section class="hero">
+  <div><div class="eyebrow">Проект по русскому языку · 9 класс · СОP-2</div>
+   <h1>Виртуальная экскурсия по техническим музеям Узбекистана</h1>
+   <p>Добро пожаловать в виртуальное путешествие по Ташкентскому политехническому музею! Изучаем историю техники, автомобили и интерактивную науку.</p>
+   <div class="actions"><a class="btn" href="#team">Начать экскурсию</a><button class="btn secondary" onclick="window.print()">Распечатать проект</button></div>
+  </div>
+  <div class="hero-art" aria-label="Иллюстрация автомобиля"><span class="float f1">ИСТОРИЯ · ТЕХНИКА</span><div class="orbit"><div class="car">🚘</div></div><span class="float f2">УЗНАВАЙ · ИССЛЕДУЙ · ОТКРЫВАЙ</span></div>
+ </section>
+ <div class="stats">
+  <div class="stat"><strong>2015</strong><small>год открытия музея — согласно подготовленному материалу</small></div>
+  <div class="stat"><strong>500+</strong><small>экспонатов — согласно подготовленному материалу</small></div>
+  <div class="stat"><strong>3</strong><small>участника нашей команды</small></div>
+ </div>
+ <section id="about">
+  <div class="section-head"><div class="eyebrow">01 · Знакомство</div><h2>О музее</h2><p>Краткая информация для начала экскурсии.</p></div>
+  <div class="grid3">
+   <article class="card"><div class="icon">🏛️</div><h3>История</h3><p>Ташкентский политехнический музей был открыт 10 ноября 2015 года. Он знакомит посетителей с развитием техники, автомобилей и научными открытиями.</p></article>
+   <article class="card"><div class="icon">📍</div><h3>Адрес</h3><p>Город Ташкент, улица Амира Темура, 13.</p></article>
+   <article class="card"><div class="icon">🔬</div><h3>Что можно узнать?</h3><p>Историю мирового и узбекского автомобилестроения, а также основы науки и техники через интерактивные экспонаты.</p></article>
+  </div>
+ </section>
+ <section id="exhibits">
+  <div class="section-head"><div class="eyebrow">02 · Коллекция</div><h2>Экспонаты и технологии</h2><p>Основные направления виртуальной экскурсии.</p></div>
+  <div class="grid3">
+   <article class="card"><div class="icon">🚗</div><span class="tag">Автомобили</span><h3>История мирового автомобилестроения</h3><p>В экспозиции представлены автомобили разных стран и эпох. В подготовленном тексте упоминаются Volkswagen Beetle, Moskvich-400 и ГАЗ-13 «Чайка».</p></article>
+   <article class="card"><div class="icon">🇺🇿</div><span class="tag">Узбекистан</span><h3>Автомобилестроение нашей страны</h3><p>Отдельная тема экскурсии — развитие автомобильной промышленности Узбекистана и её история.</p></article>
+   <article class="card"><div class="icon">⚙️</div><span class="tag">Интерактив</span><h3>Наука и эксперименты</h3><p>Интерактивная зона помогает познакомиться с физикой, математикой и астрономией. Посетители могут изучать принципы науки на практике.</p></article>
+  </div>
+ </section>
+ <section id="team">
+  <div class="section-head"><div class="eyebrow">03 · Экскурсоводы</div><h2>Наша команда и выступления</h2><p>Каждый участник представляет свою часть экскурсии.</p></div>
+  <div class="speech">
+   <aside class="person"><div class="num">01</div><h3>Mirzoahmad</h3><p>Вступление и история музея</p><span class="tag">Экскурсовод №1</span></aside>
+   <article class="speech-text" id="speech1">
+    <p>Здравствуйте, дорогие гости!</p><p>Добро пожаловать на нашу виртуальную экскурсию по Ташкентскому политехническому музею!</p><p>Наш музей находится в городе Ташкенте, на улице Амира Темура, 13.</p><p>Музей был открыт 10 ноября 2015 года. Он знакомит посетителей с историей техники, автомобилей и научными открытиями.</p><p>В музее находится более 500 экспонатов.</p><p>Сегодня мы познакомим вас с интересными автомобилями, историей автомобилестроения и современными технологиями.</p><p>Приятной экскурсии!</p>
+    <button class="copy" onclick="copySection('speech1')">Копировать речь</button>
+   </article>
+   <aside class="person"><div class="num">02</div><h3>Isobek</h3><p>Автомобили и экспонаты</p><span class="tag">Экскурсовод №2</span></aside>
+   <article class="speech-text" id="speech2">
+    <p>Уважаемые гости!</p><p>Сейчас мы находимся в отделе истории мирового автомобилестроения.</p><p>Здесь представлены интересные автомобили разных стран и эпох.</p><p>Например, Volkswagen Beetle, Moskvich-400 и ГАЗ-13 «Чайка».</p><p>Также в музее есть специальная экспозиция, посвящённая истории автомобилестроения Узбекистана.</p><p>Здесь можно узнать, как развивалась автомобильная промышленность нашей страны.</p><p>Каждый автомобиль имеет свою интересную историю.</p><p>Спасибо за внимание!</p>
+    <button class="copy" onclick="copySection('speech2')">Копировать речь</button>
+   </article>
+   <aside class="person"><div class="num">03</div><h3>Aslbek</h3><p>Технологии и заключение</p><span class="tag">Экскурсовод №3</span></aside>
+   <article class="speech-text" id="speech3">
+    <p>Дорогие гости!</p><p>Теперь мы переходим в интерактивную зону музея.</p><p>Здесь можно познакомиться с физикой, математикой и астрономией.</p><p>Посетители могут не только смотреть на экспонаты, но и самостоятельно проводить интересные эксперименты.</p><p>Музей помогает детям и взрослым узнавать новое о науке и технике.</p><p>Наша экскурсия подходит к концу.</p><p>Спасибо за внимание! Надеемся, вам понравилось наше путешествие!</p>
+    <button class="copy" onclick="copySection('speech3')">Копировать речь</button>
+   </article>
+  </div>
+ </section>
+ <section id="questions">
+  <div class="section-head"><div class="eyebrow">04 · Проверка знаний</div><h2>Вопросы виртуальных туристов</h2><p>Нажмите на вопрос, чтобы увидеть ответ.</p></div>
+  <div class="qa">
+   <details><summary>Где находится музей?</summary><p>В городе Ташкенте.</p></details>
+   <details><summary>Когда был открыт музей?</summary><p>10 ноября 2015 года.</p></details>
+   <details><summary>Сколько экспонатов в музее?</summary><p>Более 500 экспонатов.</p></details>
+   <details><summary>Какие автомобили представлены?</summary><p>В подготовленном материале названы Volkswagen Beetle, Moskvich-400 и ГАЗ-13 «Чайка».</p></details>
+   <details><summary>Что находится в интерактивной зоне?</summary><p>Научные и интерактивные экспонаты, связанные с физикой, математикой и астрономией.</p></details>
+   <details><summary>Чему учит музей?</summary><p>Истории техники, науки и автомобилестроения.</p></details>
+  </div>
+ </section>
+ <section id="brochure">
+  <div class="section-head"><div class="eyebrow">05 · Раздаточный материал</div><h2>Наш буклет</h2><p>Краткая версия экскурсии для виртуальных туристов.</p></div>
+  <div class="brochure">
+   <div class="eyebrow">ВИРТУАЛЬНАЯ ЭКСКУРСИЯ</div><h3>ТАШКЕНТСКИЙ ПОЛИТЕХНИЧЕСКИЙ МУЗЕЙ</h3>
+   <p class="slogan">ТЕХНИКА — БУДУЩЕЕ!</p>
+   <ul><li>Открыт в 2015 году</li><li>Более 500 экспонатов</li><li>История мирового автомобилестроения</li><li>История автомобилей Узбекистана</li><li>Интерактивные научные зоны</li></ul>
+   <p><b>Адрес:</b> г. Ташкент, улица Амира Темура, 13.</p>
+   <p><b>Наша команда:</b> Mirzoahmad · Isobek · Aslbek</p>
+   <p class="slogan">Узнавай! Исследуй! Открывай!</p>
+   <button class="btn no-print" onclick="window.print()">Распечатать буклет / сохранить в PDF</button>
+  </div>
+ </section>
+ <section>
+  <div class="section-head"><div class="eyebrow">06 · Важно</div><h2>Перед выступлением</h2></div>
+  <div class="note">Веб-сайт собран из подготовленного текста проекта. Перед сдачей обязательно уточните у учителя или на официальном сайте музея актуальный адрес, дату открытия, количество экспонатов и названия конкретных автомобилей. Эти сведения могут требовать проверки.</div>
+  <p style="color:var(--muted);font-size:13px;margin-top:16px">Официальный сайт музея: <a style="color:var(--cyan)" href="https://politomuseum.uz/" target="_blank" rel="noopener">politomuseum.uz</a></p>
+ </section>
+</div>
+</main>
+<footer><div class="wrap footer-row"><span>© 2026 · Проект по русскому языку · 9 класс</span><span>Mirzoahmad · Isobek · Aslbek</span></div></footer>
+<script>
+function copySection(id){
+ const el=document.getElementById(id);
+ const text=Array.from(el.querySelectorAll('p')).map(p=>p.innerText).join('\\n\\n');
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>alert('Текст скопирован!')).catch(()=>fallback(text));}
+ else fallback(text);
+}
+function fallback(text){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();alert('Текст скопирован!');}
+</script>
+</body></html>
